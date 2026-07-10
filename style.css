@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Neon Heart Particle Animation — Stylesheet
+   Pure CSS, no frameworks. Handles full-bleed canvas, HUD overlay & loader.
+   ========================================================================== */
+
+:root {
+  --neon-primary: #39ff88;
+  --neon-secondary: #00eaff;
+  --hud-fade: 0.25s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000; /* pure black background */
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: none; /* prevent mobile scroll/zoom interfering with gestures */
+}
+
+/* Container that holds the Three.js <canvas> element */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #050508 0%, #000000 75%);
+}
+
+#canvas-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* ------------------------------ HUD overlay ------------------------------ */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 28px;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: hudFadeIn 1.4s ease 0.4s both;
+}
+
+#hud-title {
+  font-size: 15px;
+  letter-spacing: 6px;
+  font-weight: 600;
+  color: var(--neon-primary);
+  text-shadow:
+    0 0 6px currentColor,
+    0 0 18px currentColor,
+    0 0 36px rgba(57, 255, 136, 0.5);
+  opacity: 0.9;
+}
+
+#hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 0 8px rgba(0, 234, 255, 0.25);
+}
+
+#hud-controls b {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+@keyframes hudFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade HUD subtly on very small screens to reduce clutter */
+@media (max-width: 480px) {
+  #hud {
+    padding: 14px 16px;
+  }
+  #hud-title {
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+  #hud-controls {
+    font-size: 9.5px;
+    gap: 4px 10px;
+  }
+}
+
+/* ------------------------------- Loader ---------------------------------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#loader-heart {
+  font-size: 54px;
+  color: var(--neon-primary);
+  text-shadow:
+    0 0 10px currentColor,
+    0 0 28px currentColor,
+    0 0 54px rgba(57, 255, 136, 0.6);
+  animation: pulseHeart 1.1s ease-in-out infinite;
+}
+
+#loader-text {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1);    opacity: 0.85; }
+  50%      { transform: scale(1.18); opacity: 1;    }
+}
+
+/* Respect reduced-motion preference for the loader pulse & HUD fade */
+@media (prefers-reduced-motion: reduce) {
+  #loader-heart { animation: none; }
+  #hud { animation: none; opacity: 1; }
+}

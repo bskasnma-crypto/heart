@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Heart Particle Animation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Canvas container that Three.js will render into -->
+  <div id="canvas-container"></div>
+
+  <!-- HUD / instructions overlay -->
+  <div id="hud">
+    <div id="hud-title">NEON&nbsp;HEART</div>
+    <div id="hud-controls">
+      <span><b>Mouse</b> — parallax</span>
+      <span><b>Double‑click</b> — explode / reform</span>
+      <span><b>Space</b> — particle size</span>
+      <span><b>C</b> — color palette</span>
+      <span><b>R</b> — restart draw</span>
+    </div>
+  </div>
+
+  <!-- Loading indicator shown briefly while Three.js initializes -->
+  <div id="loader">
+    <div id="loader-heart">❤</div>
+    <div id="loader-text">IGNITING PARTICLES…</div>
+  </div>
+
+  <!-- Three.js core library (r128, non-module build for broad compatibility) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Application logic -->
+  <script src="script.js"></script>
+</body>
+</html>
